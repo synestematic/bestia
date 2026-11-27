@@ -18,6 +18,7 @@ CSI_CODES = {
     'CUB'  : 'D', # Cursor Back
     'CUP'  : 'H', # Cursor Position
     'ED'   : 'J', # Erase in Display
+    'EL'   : 'K', # Erase in Line
     'SGR'  : 'm', # Select Graphic Rendition
     'DECSM': 'h', # show   DECTCEM (DEC text cursor enable mode)
     'DECRM': 'l', # remove DECTCEM (DEC text cursor enable mode)
