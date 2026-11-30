@@ -181,7 +181,7 @@ def echo(txt='', *fx, mode='modern'):
             output += ansi_sgr_seq('reset')
 
         if mode != 'raw':
-            output += '\n'
+            output += NL
 
         std_stream.write(output)
         std_stream.flush()
