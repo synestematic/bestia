@@ -21,7 +21,7 @@ publish: dist
 	@echo "Uploading to PyPI "
 	@twine upload dist/*
 
-clean: ${DISTR_DIRS}
+clean:
 	@echo "Cleaning up"
 	@for dir in ${DISTR_DIRS} ; do \
 		[ -d "$${dir}" ] && rm -rf "$${dir}" && echo "Deleted $${dir} directory" \ ; \
