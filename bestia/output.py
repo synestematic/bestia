@@ -24,8 +24,8 @@ CSI_CODES = {
     'ED'   : 'J', # Erase in Display
     'EL'   : 'K', # Erase in Line
     'SGR'  : 'm', # Select Graphic Rendition
-    'DECSM': 'h', # show   DECTCEM (DEC text cursor enable mode)
-    'DECRM': 'l', # remove DECTCEM (DEC text cursor enable mode)
+    'SM'   : 'h', # Set Mode
+    'RM'   : 'l', # Reset Mode
 }
 
 SGR_CODES = {
@@ -496,7 +496,7 @@ def tty_cursor(enable=True):
     sys.stdout.write(
         ansi_esc_seq(
             #   \033[?25h              \033[?25l
-            csi='DECSM' if enable else 'DECRM',
+            csi='SM' if enable else 'RM',
             params='?25',
         )
     )
