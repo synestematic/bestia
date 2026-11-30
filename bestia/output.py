@@ -8,6 +8,10 @@ import time
 from .iterate import iterable_to_string, unique_random_items
 from .error import *
 
+NL = '\n'
+LF = '\l'
+CR = '\r'
+
 ANSI_ESC = '\033' # octal form   aka 0x1B, 27, '\e'
 
 CSI_CODES = {
