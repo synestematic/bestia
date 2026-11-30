@@ -1,5 +1,6 @@
-PACKAGE = bestia
-DISTR_DIRS = dist build ${PACKAGE}.egg-info
+PKG=bestia
+PYENV=pypi
+DISTR_DIRS = dist build ${PKG}.egg-info
 
 default: build install clean
 
@@ -8,13 +9,13 @@ upload: build install publish clean
 get_version: setup.py
 	@$(eval VERSION := $(shell cat setup.py | grep version | cut -d'=' -f 2 | cut -d',' -f 1))
 
-build: get_version setup.py ${PACKAGE}
-	@echo "Building ${PACKAGE} ${VERSION}..."
-	@python3 setup.py sdist bdist_wheel && echo "Success" || exit
+build: get_version setup.py ${PKG}
+	@echo "Building ${PKG} ${VERSION}..."
+	@PYENV_VERSION="$(PYENV)" pyenv exec python setup.py sdist bdist_wheel
 
 install: get_version ${DISTR_DIRS}
-	@echo "Installing ${PACKAGE} ${VERSION}"
-	@cd dist && pip3 install --ignore-installed "${PACKAGE}"-"${VERSION}"-py3-none-any.whl && cd ..
+	@echo "Installing ${PKG} ${VERSION}"
+	@PYENV_VERSION="$(PYENV)" pyenv exec python -m pip install --ignore-installed "dist/$(PKG)-$(VERSION)-py3-none-any.whl"
 
 publish: dist
 	@echo "Uploading to PyPI "
