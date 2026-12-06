@@ -202,10 +202,9 @@ class FString(object):
         self.fixed_size = size  # used by Row to decide whether to resize or not
 
         self.__input_string = ''
-        self.append(init_string)
-
-        self.__output_size = self.__input_size
+        self.__input_size = 0
         self.size = size
+        self.append(init_string)
 
         self.__pad = ' '
         self.pad = pad
@@ -231,6 +230,8 @@ class FString(object):
             string,
         )
         self.set_input_size()
+        if self.__natural_size:
+            self.__output_size = self.__input_size
 
     def set_input_size(self):
         """ calculates input_string len disregarding sgr bytes """
@@ -272,7 +273,8 @@ class FString(object):
 
     @size.setter
     def size(self, s):
-        self.__output_size = int(s) if s else self.__input_size # desired len of output
+        self.__natural_size = not s
+        self.__output_size = self.__input_size if self.__natural_size else int(s)
 
     @property
     def pad(self):
