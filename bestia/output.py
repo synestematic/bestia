@@ -1,6 +1,7 @@
 import json
 import os
 import random
+import re
 import sys
 import shutil
 import time
@@ -372,23 +373,28 @@ class FString(object):
 
 
     def __crop_output(self):
-        delta_len = self.__input_size - self.__output_size
-        self.__output = self.__output[:0 - delta_len]
+        # keep SGR sequences intact including resets after last visible cell
+        parts = re.split(r'(\x1b\[[0-9;:]*m)', self.__output)
+        remaining = max(0, self.__output_size)
+        for i in range(0, len(parts), 2):
+            parts[i] = parts[i][:remaining]
+            remaining -= len(parts[i])
+        self.__output = ''.join(parts)
 
 
     def __paint_output(self):
-
+        style = ''
         for f in self.__fx:
-            self.__output = ansi_sgr_seq(f) + self.__output
-
+            style = ansi_sgr_seq(f) + style
         if self.__fg:
-            self.__output = ansi_sgr_seq(self.__fg) + self.__output
-
+            style = ansi_sgr_seq(self.__fg) + style
         if self.__bg:
-            # background color range is +10 respect to foreground color
-            self.__output = ansi_sgr_seq(self.__bg, offset=FG_BG_OFFSET) + self.__output
+            style = ansi_sgr_seq(self.__bg, offset=FG_BG_OFFSET) + style
 
-        self.__output = self.__output + ansi_sgr_seq('reset')
+        reset = ansi_sgr_seq('reset')
+        # nested FStrings end own styling with a reset, resume ours there
+        contents = self.__output.replace(reset, reset + style)
+        self.__output = style + contents + reset
 
 
     def __align_output(self):
