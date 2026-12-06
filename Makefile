@@ -4,6 +4,10 @@ DISTR_DIRS = dist build ${PKG}.egg-info
 
 default: build install clean
 
+.PHONY: test
+test:
+	@python3 -m unittest discover -s tests -v
+
 upload: build install publish clean
 
 get_version: setup.py
